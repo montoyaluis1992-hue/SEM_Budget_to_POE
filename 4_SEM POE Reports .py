@@ -28,7 +28,7 @@ def load_inputs2():
     budget_file = 'SEM Budget Input.xlsx'
     daily_spend_file = 'SEM Daily Spend.xlsx'
 
-    q_budget = pd.read_excel(budget_file, sheet_name='QB', skiprows=7)
+    q_budget = pd.read_excel(budget_file, sheet_name='Accruable Dates', skiprows=3)
     daily_spend = pd.read_excel(daily_spend_file, sheet_name='SEM Daily Spend SA360', skiprows=2)
     campaign_conditions = pd.read_excel(budget_file, sheet_name='Campaign_conditions')
     return q_budget, daily_spend, campaign_conditions
@@ -158,18 +158,18 @@ def main():
         errors="coerce"
     )
 
-    q_budget.loc[:, "Partner ASD"] = pd.to_datetime(
-        q_budget["Partner ASD"],
+    q_budget.loc[:, "Start Date"] = pd.to_datetime(
+        q_budget["Start Date"],
         errors="coerce"
     )
 
-    q_budget.loc[:, "Partner AED"] = pd.to_datetime(
-        q_budget["Partner AED"],
+    q_budget.loc[:, "End Date"] = pd.to_datetime(
+        q_budget["End Date"],
         errors="coerce"
     )
 
-    start_dates = q_budget.set_index("Partner")["Partner ASD"].to_dict()
-    end_dates = q_budget.set_index("Partner")["Partner AED"].to_dict()
+    start_dates = q_budget.set_index("Partner")["Start Date"].to_dict()
+    end_dates = q_budget.set_index("Partner")["End Date"].to_dict()
 
     sem_report.loc[:, "Start Date"] = sem_report["Partner"].map(start_dates)
     sem_report.loc[:, "End Date"] = sem_report["Partner"].map(end_dates)
